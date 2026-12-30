@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfolio personal de Leandro Laiker: proyectos de tecnología, ingeniería y desarrollo."
+    />
+    <meta name="theme-color" content="#02050b" />
+    <title>Leandro Laiker — Portfolio</title>
+    <link rel="preload" href="./assets/fonts/instrument-serif-regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="./assets/earth-orbit.jpg" as="image" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./src/world.css" /><script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#proyectos">Saltar al portfolio</a>
+
+
+    <header class="site-header">
+      <a class="signature" href="#inicio" aria-label="Leandro Laiker, inicio"></a>
+      <nav class="access-links" aria-label="Enlaces profesionales">
+        <button class="mail" popovertarget="contact" aria-label="Contacto y CV"></button>
+        <div id="contact" popover></div>
+      </nav>
+    </header>
+    <main>
+      <section class="welcome" id="inicio" aria-labelledby="welcome-title">
+        <div class="world">
+        <img
+          class="earth-image"
+          src="./assets/earth-orbit.jpg"
+          alt=""
+          aria-hidden="true"
+          fetchpriority="high"
+        />
+        <div class="scene-shade" aria-hidden="true"></div>
+        <div class="horizon-light" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <h1 id="welcome-title">Leandro Laiker</h1>
+          <p class="tagline">Para llegar a la luna, hay que apuntar al sol.</p>
+          <a class="explore-link" href="#proyectos">
+            <span>Explorar</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+
+        </div>
+      </section>
+      <div id="proyectos" class="project-list" data-project-list></div>
+      <section class="welcome" id="cierre" aria-label="Cierre">
+        <div class="world" hidden>
+          <img class="earth-image" src="./assets/earth-orbit.jpg" alt="" />
+          <div class="scene-shade"></div>
+          <div class="farewell">
+            <h2>Más por venir…</h2>
+            <nav class="destinations" aria-label="Contacto"></nav>
+          </div>
+        </div>
+      </section>
+    </main>
+    <nav class="journey-indicator" aria-label="Recorrido del portfolio">
+      <span class="journey-line" aria-hidden="true"></span>
+    </nav>
+    <a class="scroll-cue" href="#proyectos" aria-label="Siguiente escena">
+      <svg viewBox="0 0 20 12" aria-hidden="true">
+        <path d="m2 2 8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </body>
+</html>

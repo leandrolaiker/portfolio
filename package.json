@@ -1,0 +1,7 @@
+{
+  "name":"leandro-portfolio",
+  "private":true,
+  "type":"module",
+  "scripts":{"dev":"node server.js","test":"node tests/desktop.js && node tests/cases.js"},
+  "devDependencies":{"playwright-core":"1.66.1"}
+}

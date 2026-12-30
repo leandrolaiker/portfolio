@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2576 1449" role="img" aria-label="Zonas interactivas del pasillo de SAGE">
+  <!-- Mismo espacio de coordenadas que sage-hallway-background.jpg (2576×1449). Superponer con el mismo viewBox. -->
+  <g id="doors" fill="transparent" stroke="none">
+    <polygon id="door-01" data-card="resumen"       data-name="Resumen"       points="140,190 444,350 444,1090 140,1192"/>
+    <polygon id="door-02" data-card="contexto"      data-name="Contexto"      points="546,392 714,476 714,1000 546,1050"/>
+    <polygon id="door-03" data-card="tecnologias"   data-name="Tecnologías"   points="1666,496 1816,416 1816,1036 1666,980"/>
+    <polygon id="door-04" data-card="conocimientos" data-name="Conocimientos" points="2040,300 2410,90 2410,1270 2040,1120"/>
+  </g>
+  <!-- Ancla del rótulo de cada puerta (número, línea fina, ícono, título): centro y escala relativa a la puerta 01 -->
+  <g id="label-anchors" fill="none">
+    <circle id="anchor-01" cx="292"  cy="589" r="4" data-scale="1"/>
+    <circle id="anchor-02" cx="627"  cy="655" r="4" data-scale="0.68"/>
+    <circle id="anchor-03" cx="1743" cy="649" r="4" data-scale="0.66"/>
+    <circle id="anchor-04" cx="2235" cy="550" r="4" data-scale="1.14"/>
+  </g>
+  <!-- Panel liso del muro del fondo, libre para el logo -->
+  <rect id="wall-logo-area" x="960" y="400" width="500" height="540" fill="none"/>
+  <circle id="wall-logo-center" cx="1211" cy="650" r="4" fill="none"/>
+</svg>

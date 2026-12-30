@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEV-ICS · Leandro Laiker</title>
+  <meta name="description" content="LEV-ICS es un laboratorio de simulación de ciberseguridad industrial diseñado para explorar escenarios de ataque en entornos IT/OT.">
+  <link rel="stylesheet" href="./src/cases/base.css">
+  <link rel="stylesheet" href="./src/cases/lev-ics.css">
+  <script type="module" src="./src/cases/lev-ics.js"></script>
+</head>
+<body data-project="lev-ics">
+  <a class="skip-link" href="#desarrollo">Saltar al desarrollo</a>
+  <header class="mast">
+    <a class="back" href="./index.html#lev-ics">Volver al recorrido</a>
+    <a class="wordmark" href="#inicio" aria-label="LEV-ICS, inicio"><img src="./assets/projects/lev-ics/images/lev-ics-logo.svg" alt="LEV-ICS"></a>
+    <a class="jump" href="#desarrollo">Ver análisis</a>
+  </header>
+  <main id="inicio">
+    <section class="hero lab">
+      <div class="copy">
+        <p class="kicker">Levex &nbsp;/&nbsp; Pasantía &nbsp;/&nbsp; IT + OT</p>
+        <h1>Laboratorio de<br><em>ciberseguridad</em><br>industrial.</h1>
+        <p class="intro">¿Qué ve la defensa durante un ejercicio de simulación? En LEV-ICS, el escenario de prueba, el entorno industrial y la plataforma de seguridad tienen funciones distintas.</p>
+        <div class="zones" role="group" aria-label="Funciones del laboratorio"></div>
+        <div class="module" aria-live="polite"></div>
+      </div>
+      <figure class="twin">
+        <img src="./assets/projects/lev-ics/images/lev-ics-plant.jpg" alt="Ilustración isométrica de una planta industrial">
+        <div class="targets"></div>
+        <figcaption>Vista conceptual &nbsp; // &nbsp; Entorno simulado</figcaption>
+      </figure>
+    </section>
+    <section class="chapter analysis" id="desarrollo">
+      <div class="eyebrow">Notas del laboratorio</div>
+      <div class="split">
+        <div>
+          <h2>Dos miradas<br>al mismo evento.</h2>
+          <p>Durante mi pasantía en Levex trabajé con virtualización, pantallas SCADA y herramientas de seguridad industrial. El propósito del laboratorio era comparar la actividad de un ejercicio con lo que registraba la defensa.</p>
+        </div>
+        <div class="comparison">
+          <h3>Proceso industrial</h3>
+          <p>Una pantalla SCADA representa el estado del proceso. Desde esta perspectiva, interesa entender qué muestra el entorno de AVEVA durante el ejercicio.</p>
+          <h3>Registro defensivo</h3>
+          <p>Kaspersky Industrial CyberSecurity aporta otra vista. Sus registros permiten revisar qué actividad se detectó y contrastarla con el escenario planteado.</p>
+          <p class="note">La demostración de la interfaz utiliza una API local con eventos simulados. El plano ilustra los roles del proyecto y no representa una instalación real.</p>
+        </div>
+      </div>
+    </section>
+    <section class="chapter tools">
+      <h2>Tecnologías</h2>
+      <ul class="stack"></ul>
+    </section>
+  </main>
+  <footer class="foot">
+    <a class="back" href="./index.html#lev-ics">Volver al recorrido</a>
+    <a class="home" href="./index.html" aria-label="Leandro Laiker, portada"></a>
+    <a class="next"></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+/* Each project retains its logo artwork and its own reading face. */
+
+#mips { --reading:Manrope, sans-serif; }
+#sage { --reading:Lato, sans-serif; }
+:is(#mips .card:not(.slot-2), #sage .card) h3 {
+  font:700 clamp(24px,2.1vw,32px)/1.15 var(--reading); letter-spacing:-.035em;
+}
+:is(#mips .card:not(.slot-2), #sage .card) :is(p,.lessons) {
+  font:400 clamp(15px,1.09vw,18px)/1.52 var(--reading);
+}
+#sage .card .brand { font:700 20px Lato,sans-serif; letter-spacing:.12em; }
+#sage .tech li { font:400 13px/1.2 var(--reading); letter-spacing:.01em; }
+#sage .card.slot-2 { padding-block:clamp(14px,2vh,22px); }
+#sage .slot-2 .tech { margin-top:12px; }
+#sage .slot-2 .tech li { min-height:clamp(52px,7.2vh,72px); }
+#sage .inscription { font-family:var(--reading); font-weight:400; }
+#sage .hall .inscription span { font-size:.3em; }
+#sage .card.slot-3 { width:min(570px,46vw); }
+#sage .card.slot-3 .lessons { list-style:disc; padding-left:1.12em; }
+#sage .lessons li + li { margin-top:.33em; }
+#sage .card .lead strong { font:700 1em/1.4 var(--reading); letter-spacing:0; }
+#sage .lead { color:#214b41; }
+#sage .lead + li:not(.lead) { margin-top:.9em; }
+#mips .display strong { font:700 50px var(--reading); }
+#mips .display span { font:400 29px var(--reading); }
+#mips .lessons li::marker { color:#0b8060; }
+.card a + a { margin-left:1em; }
+.card a i:first-child { margin-right:8px; }
+
+/* Keep the lower right target, including its hover label, free at all stops. */
+#lev-ics .card.slot-1 {
+  top:11.5dvh; max-height:36dvh; width:min(680px,46vw);
+}
+#lev-ics .slot-1 .body { padding:12px 20px 16px; }
+#lev-ics .slot-1 p { line-height:1.52; }
+
+.ecg {
+  position:absolute; width:100%; height:32%; top:31%; left:0;
+  fill:none; stroke:#198863; stroke-width:2; stroke-linejoin:round;
+  pointer-events:none; mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent);
+}
+.ecg .sweep { filter:drop-shadow(0 0 2px #0b8060); stroke-dasharray:12 100; stroke-dashoffset:12; stroke-width:3; }
+.cradle { position:absolute; inset:0; pointer-events:none; }
+.display button { pointer-events:auto; }
+.in-flight .display button { pointer-events:none; }
+.display::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(112deg,transparent 28%,#dcffef24 43%,transparent 56%);
+  background-size:200% 100%; background-position:calc(50% + var(--shine,0%)) center;
+  transition:background-position .45s ease-out;
+}
+.code-layer {
+  pointer-events:none; position:absolute; z-index:0; top:17%; right:6%; margin:0;
+  font:clamp(12px,1vw,18px)/1.75 "JetBrains Mono",monospace;
+  color:#57dce7; text-shadow:0 0 10px #3ddde652; opacity:.22;
+  mix-blend-mode:screen;
+}
+.code-layer span { display:block; width:max-content; }
+.code-layer span:nth-child(3n) { color:#b897ff; }
+#lev-ics .card { z-index:1; }
+.foliage { pointer-events:none; opacity:.86; }
+@media (prefers-reduced-motion:no-preference) {
+  #inicio .world::before {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:url(../assets/earth-orbit.jpg) center/cover no-repeat;
+    mask-image:linear-gradient(transparent 50%,black 62%),linear-gradient(90deg,transparent,black 6% 94%,transparent);
+    mask-composite:intersect; transform-origin:50% 355%;
+    animation:earth-turn 38s 4s ease-in-out infinite alternate;
+    opacity:0;
+  }
+  .ecg .sweep { animation:monitor 6.3s linear infinite; }
+  .cradle {
+    transform:perspective(108vh) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+    transition:transform .48s cubic-bezier(.2,.72,.3,1);
+  }
+  .display { box-shadow:0 0 0 5px #082b21,0 12px 22px #042c2152; }
+  .code-layer span {
+    animation:type-line 15s steps(var(--chars),end) infinite both;
+    animation-delay:calc(var(--order) * 1s - 5s);
+  }
+  .code-layer { animation:flush 15s -5s linear infinite; }
+  .foliage g { animation:breeze 5.8s ease-in-out infinite; }
+  .foliage g:nth-child(even) { animation-duration:6.3s; }
+}
+@keyframes earth-turn {
+  0% { opacity:0; transform:rotate(0deg); }
+  5% { opacity:1; }
+  100% { opacity:1; transform:rotate(1.35deg); }
+}
+@keyframes monitor { to { stroke-dashoffset:-100; } }
+@keyframes type-line {
+  0% { clip-path:inset(0 100% 0 0); }
+  6%,100% { clip-path:inset(0); }
+}
+@keyframes flush { 0%,99%,100% { opacity:0; } 6%,83% { opacity:.28; } }
+@keyframes breeze {
+  0%,100% { transform:rotate(-3deg); }
+  26% { transform:rotate(6deg); }
+  46% { transform:rotate(1deg); }
+  58% { transform:rotate(3deg); }
+  82% { transform:rotate(-5deg); }
+}

@@ -1,0 +1,82 @@
+body {
+  --ground:#070a11; --ink:#eff4fa; --accent:#52e3ee;
+  --body:"JetBrains Mono",var(--mono);
+  font-size:clamp(14px,1.06vw,18px);
+}
+.mast { background:#070a11; }
+.wordmark img { width:clamp(164px,14vw,230px); }
+.lab {
+  grid-template-columns:47fr 53fr;
+  background:radial-gradient(ellipse 46% 67% at 76% 46%,#10254366,transparent),
+    linear-gradient(#50c9e309 1px,transparent 1px),linear-gradient(90deg,#50c9e309 1px,transparent 1px);
+  background-size:auto,56px 56px,56px 56px;
+}
+.lab::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,var(--ground),transparent 75%); z-index:-1; }
+h1,h2,h3,.zones button { font-family:"Chakra Petch",sans-serif; font-weight:600; }
+h1 { font-size:clamp(50px,4.95vw,90px); letter-spacing:-.045em; line-height:1; }
+.kicker::before { content:""; display:inline-block; width:18px; height:8px; background:#945bfa; transform:skew(-30deg); margin-right:14px; }
+.intro,.analysis p { color:#bfcedd; max-width:48ch; }
+.zones { display:flex; border-bottom:1px solid #7694ae55; width:94%; margin-top:4.2vh; }
+.lab { --zone:#ad92ff; }
+.lab[data-active="0"] { --zone:#ff8686; }
+.lab[data-active="2"] { --zone:var(--accent); }
+.zones button {
+  flex:1; padding:12px 6px; color:#9daec1; font-size:clamp(14px,1.12vw,20px);
+  border-bottom:2px solid transparent;
+}
+.zones button:hover { color:white; }
+.zones [aria-pressed=true] { color:var(--zone); border-color:currentColor; background:linear-gradient(transparent,color-mix(in srgb,currentColor 9%,transparent)); }
+.module { min-height:132px; padding:22px 0 0; }
+.module h2 { font-size:clamp(21px,1.7vw,30px); letter-spacing:0; }
+.module p { color:#afc2d2; margin-top:10px; font-size:.92em; max-width:49ch; }
+.twin {
+  position:relative; width:min(48vw,76vh,786px); aspect-ratio:1; justify-self:center;
+  mix-blend-mode:screen;
+}
+.twin img {
+  width:100%; display:block;
+  mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,black 68%,transparent 100%),
+    linear-gradient(90deg,transparent,black 4% 96%,transparent),
+    linear-gradient(transparent,black 4% 93%,transparent);
+  mask-composite:intersect;
+}
+@media (min-width:1001px) {
+  .lab { padding-block:5vh; }
+  .lab .twin { width:min(46vw,72vh,786px); }
+  .lab .twin img { mix-blend-mode:screen; }
+  .stack { grid-template-columns:repeat(7,1fr); }
+}
+.twin::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(transparent 48%,#34dcff44 50%,transparent 51%);
+  mask-image:radial-gradient(ellipse,#000 30%,transparent 69%); opacity:0;
+}
+.twin figcaption { color:#8ca1b5; }
+.targets button {
+  --dot:#b998ff; position:absolute; width:42px; height:42px;
+  background:#040711; color:white; font:15px var(--body);
+  border:1px solid var(--dot); border-radius:50%;
+  box-shadow:0 0 0 6px #08090dc9,0 0 20px #03050c;
+}
+.targets button:first-child { left:12%; top:40%; --dot:#ff777b; }
+.targets button:nth-child(2) { left:48%; top:21%; }
+.targets button:last-child { left:79%; top:52%; --dot:#58e7ff; }
+.targets button[aria-pressed=true],.targets button:hover { color:#050812; background:var(--dot); }
+.targets button[aria-pressed=true]::after { content:""; position:absolute; inset:-8px; border-radius:50%; border:1px solid var(--dot); }
+.analysis { border-block:1px solid #45506655; background:#0b101b; }
+.eyebrow,.comparison h3 { color:var(--accent); }
+.comparison h3 { font-size:24px; }
+.comparison p { margin:12px 0 30px; }
+.comparison .note { padding-top:20px; border-top:1px dashed #50677e; }
+.stack i { color:#94dedf; }
+@media (prefers-reduced-motion:no-preference) {
+  .targets button[aria-pressed=true]::after { animation:beacon 2.4s ease-out infinite; }
+  .twin::after { animation:scan 8s ease-in-out infinite; }
+}
+@keyframes beacon { from { opacity:1; transform:scale(.9); } to { opacity:0; transform:scale(1.6); } }
+@keyframes scan { 0%,100% { opacity:0; transform:translateY(-32%); } 24% { opacity:1; } 55%,99% { opacity:0; transform:translateY(36%); } }
+@media (max-width:1000px) {
+  .lab { grid-template-columns:1fr; }
+  .twin { width:min(84vw,550px); }
+  .zones { width:100%; }
+}
