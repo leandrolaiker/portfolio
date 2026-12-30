@@ -1,32 +1,94 @@
 # Leandro Laiker · Portfolio
 
-Sitio estático en español. Usá Node 24.2 o posterior y ejecutá `npm run dev` desde la raíz. Abrí http://127.0.0.1:4173. Para publicar, serví todos los HTML de la raíz, styles.css, app.js, portfolio.config.js, src/ y assets/ por HTTP. Los módulos y los SVG interactivos requieren HTTP.
+Portfolio interactivo en español con tres proyectos de electrónica, ciberseguridad industrial y desarrollo de software. Cada proyecto se explora desde una escena a pantalla completa y tiene una página independiente para profundizar en su funcionamiento.
 
-## Editar
+[LinkedIn](https://www.linkedin.com/in/leandro-laiker-3681b1309) · [GitHub](https://github.com/leandrolaiker) · [Correo](mailto:leandroignaciolaiker@gmail.com)
 
-- La portada recuperada está en index.html y styles.css. El cierre comparte assets/earth-orbit.jpg. Si cambia la imagen, revisá ambos encuadres.
-- En portfolio.config.js, links admite linkedin, github y cv como URLs completas HTTP(S), y email como dirección. Los valores vacíos deshabilitan sus controles.
-- Cada proyecto lleva id único en minúsculas con guiones, title, discipline, description, context, technologies y knowledge. Los campos opcionales detail, contextDetail y stackNote amplían los textos. summaryTitle permite cambiar el título de la primera ficha, como «Producto» en SAGE. leadership destaca una lista de responsabilidades antes del resto de los conocimientos. Los enlaces github y url de cada proyecto aceptan direcciones HTTP(S) y se ocultan mientras estén vacíos. Las entradas de knowledge admiten el formato «Área · explicación». url es opcional. Usá texto de confianza del repositorio, sin HTML ni datos externos. Revisá la redacción y la asignación de tecnologías con el autor antes de publicar.
-- Para sumar un proyecto, copiá una entrada y cambiá el id. El orden del arreglo determina la navegación. Sin renderizador propio aparece una vista simple con cuatro botones. Usá los nombres exactos de assets/CATALOG.md y agregá las excepciones de nombre de archivo en src/ui.js.
-- Para una escena nueva, agregá una función al registro de src/projects.js. Recibe world y project, conecta cuatro controles con bind y puede devolver una indicación breve. Ubicá recursos en assets/projects/<id>/ y estilos bajo #<id> en src/projects.css. Reservá inicio, proyectos y cierre.
-- Para una futura portada, mantené #inicio y los enlaces a #proyectos. La firma vuelve al inicio. El recorrido se adapta a la cantidad de escenas.
+| MIPS | LEV-ICS | SAGE |
+| :--- | :--- | :--- |
+| [![Muñequera MIPS y sus cuatro indicadores](docs/preview/mips.jpg)](docs/preview/mips.jpg) | [![Red industrial de LEV-ICS con nodos interactivos](docs/preview/lev-ics.jpg)](docs/preview/lev-ics.jpg) | [![Pasillo de SAGE con cuatro puertas iluminadas](docs/preview/sage.jpg)](docs/preview/sage.jpg) |
 
-## Páginas de proyecto
+## Proyectos
 
-- mips.html permite alternar cuatro lecturas ilustrativas sobre la pulsera. Los números son ficticios.
-- lev-ics.html ubica tres funciones en una ilustración conceptual. Los puntos sincronizan las explicaciones y el selector. No se conecta con un laboratorio real.
-- sage.html recorre el evento en tres momentos y ofrece preguntas para EVA con respuestas de ejemplo escritas localmente.
+- **MIPS** · Prototipo educativo de una muñequera que comunica mediciones mediante señales visuales y sonoras. La página del proyecto permite alternar entre pulso, saturación de oxígeno, temperatura y radiación UV con datos de ejemplo.
+- **LEV-ICS** · Laboratorio de simulación de ciberseguridad industrial desarrollado durante una pasantía en Levex. El plano interactivo ilustra las funciones de ataque, víctima y defensa en un entorno IT/OT.
+- **SAGE** · Sistema de Asistencia y Gestión de Eventos. La página del proyecto recorre la experiencia antes, durante y después de un evento, incluye una conversación de ejemplo con EVA y describe mi trabajo en gestión, liderazgo y desarrollo backend.
 
-Para agregar otra página, asigná a page un nombre de archivo local como ejemplo.html en portfolio.config.js. Creá ese HTML en la raíz y añadí sus estilos y su módulo JS a src/cases/. Usá data-project con el id del proyecto en body. Importá base.js desde el módulo de la página y conservá los elementos comunes de navegación y la lista .stack. El bloque de tecnologías y el enlace al siguiente proyecto salen de la configuración. Si copiás una entrada para un proyecto sin página propia, quitale page.
+## Ejecutar en local
 
-## Movimiento
+Con **Node.js 24.2 o posterior** y npm instalados, ejecutá los siguientes comandos.
 
-Con la rueda, el primer tramo de un proyecto cambia el punto de vista. El segundo enlaza con la escena siguiente. Si se suelta la rueda en medio del enlace, el viaje se completa en la última dirección de desplazamiento. La línea inferior permite ir directamente a cualquier proyecto. Para ver el recorrido animado, la preferencia del sistema de reducir el movimiento debe estar desactivada.
+```sh
+git clone https://github.com/leandrolaiker/portfolio.git
+cd portfolio
+npm run dev
+```
 
-Para añadir movimiento a un proyecto registrá su función en paths de src/flight.js. Recibe el contenedor, el progreso restante de entrada, el avance local y la salida. Cada valor va de 0 a 1. La geometría del enlace saliente se configura en src/passage.js. Sin personalización se usa el corredor orbital. Ver ADR-001.md.
+Abrí [127.0.0.1:4173](http://127.0.0.1:4173/). El servidor usa módulos nativos de Node.js y permite iniciar el sitio sin instalar dependencias. Los módulos de JavaScript y los SVG interactivos requieren HTTP.
 
-## Verificación
+### Cómo explorar
 
-Ejecutá `npm ci` y `npm test`. La única dependencia de desarrollo es Playwright Core. Las pruebas usan Edge instalado localmente, o Chrome con `$env:BROWSER="chrome"` en PowerShell. Las capturas quedan en test-results/. No hay dependencias de ejecución.
+Usá la rueda del mouse para mover la cámara o elegí una escena en la línea de navegación inferior. Las mediciones de MIPS, los nodos rojos de LEV-ICS y las puertas de SAGE abren las fichas de cada proyecto. Con `Esc` podés cerrar la ficha activa.
 
-Esta iteración cubre escritorio. El diseño vertical del pasillo y la adaptación táctil quedan pendientes.
+El enlace **Explorar** abre la página independiente. **Volver al recorrido** recupera la posición de la cámara. Si el sistema tiene activada la preferencia de movimiento reducido, la navegación cambia directamente de escena.
+
+## Arquitectura
+
+El sitio usa **HTML, CSS y JavaScript modular**. Las transiciones combinan transformaciones CSS, SVG y Canvas. Los recursos y las fuentes se sirven localmente.
+
+| Componente | Responsabilidad |
+| :--- | :--- |
+| [`index.html`](index.html) y [`app.js`](app.js) | Portada, montaje del recorrido, contacto y cierre. |
+| [`portfolio.config.js`](portfolio.config.js) | Orden de los proyectos, textos, tecnologías y enlaces. |
+| [`src/journey.js`](src/journey.js), [`flight.js`](src/flight.js) y [`passage.js`](src/passage.js) | Navegación, trayectorias de cámara y transiciones entre escenas. |
+| [`src/projects.js`](src/projects.js) y [`ui.js`](src/ui.js) | Escenas interactivas, fichas y controles compartidos. |
+| [`src/cases/`](src/cases/) | Estilos e interacciones de las páginas independientes. |
+| [`assets/`](assets/) | Imágenes, tipografías, marcas e íconos. |
+
+### Configurar el contenido
+
+En [`portfolio.config.js`](portfolio.config.js), `links` centraliza los perfiles de LinkedIn y GitHub, el correo y el CV. Los perfiles y el CV admiten direcciones HTTP o HTTPS. Los campos vacíos mantienen deshabilitados los controles correspondientes.
+
+<details>
+<summary>Campos opcionales de cada proyecto</summary>
+
+| Campo | Uso |
+| :--- | :--- |
+| `detail`, `contextDetail`, `stackNote` | Texto adicional en las fichas de resumen, contexto y tecnologías. |
+| `summaryTitle`, `leadership` | Título personalizado para la primera ficha y competencias de gestión destacadas. |
+| `github`, `url` | Enlaces externos al repositorio y al sitio del proyecto. |
+| `page` | Archivo HTML local de la página independiente. |
+
+</details>
+
+### Agregar un proyecto
+
+1. Agregá una entrada en [`portfolio.config.js`](portfolio.config.js) con un `id` único, `title`, `discipline`, `description`, `context`, `technologies` y `knowledge`. El orden del arreglo define la navegación. Los identificadores `inicio`, `proyectos` y `cierre` están reservados.
+2. Guardá los recursos en `assets/projects/<id>/`. Para personalizar la escena, registrá su función en `src/projects.js` y limitá sus estilos al identificador del proyecto en `src/projects.css`. La vista predeterminada ofrece cuatro botones.
+3. Si el proyecto tiene una página propia, creá su HTML en la raíz, indicá el nombre del archivo en `page` y usá el mismo identificador en `body[data-project]`. Tomá como referencia [`mips.html`](mips.html), [`lev-ics.html`](lev-ics.html) o [`sage.html`](sage.html).
+4. Extendé las pruebas en [`tests/`](tests/) y documentá los recursos nuevos en el [catálogo](assets/CATALOG.md).
+
+## Pruebas
+
+La suite usa **Playwright Core** con Microsoft Edge instalado localmente. Para ejecutarla desde la raíz del repositorio, instalá las dependencias de desarrollo y corré ambas suites.
+
+```sh
+npm ci
+npm test
+```
+
+Para usar Google Chrome en PowerShell, ejecutá `$env:BROWSER="chrome"` antes de `npm test`.
+
+Las pruebas cubren navegación, teclado, apertura de fichas, carga de recursos, movimiento reducido y regreso desde las páginas independientes. Generan capturas locales en `test-results/`.
+
+**Alcance actual** · La experiencia se valida en escritorio a 1366 × 768, 1440 × 900 y 1920 × 1080. La adaptación táctil y el encuadre vertical del pasillo de SAGE siguen pendientes.
+
+## Despliegue
+
+El portfolio se puede publicar en un alojamiento estático sin compilación. Conservá las rutas relativas y publicá los archivos HTML de la raíz junto con `app.js`, `styles.css`, `portfolio.config.js`, `src/` y `assets/`. El servidor local, las pruebas y las dependencias de desarrollo quedan fuera del despliegue.
+
+## Documentación
+
+- [Alcance del producto](PRODUCT.md) y [sistema de diseño](DESIGN.md)
+- [Decisiones sobre el recorrido](ADR-001.md) y [páginas independientes](ADR-002.md)
+- [Catálogo de recursos](assets/CATALOG.md) y [guía para agentes](AGENTS.md)
